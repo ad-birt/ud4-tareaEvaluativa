@@ -1,0 +1,23 @@
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+    <persistence-unit name="viajesPU">
+        <class>eus.birt.dam.domain.Conductor</class>
+        <class>eus.birt.dam.domain.Viaje</class>
+        <class>eus.birt.dam.domain.Pasajero</class>
+        <class>eus.birt.dam.domain.Reserva</class>
+        <properties>
+            <!-- Configuración de la base de datos -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/viajesDB?useSSL=false&amp;serverTimezone=UTC"/>
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.user" value="birt"/> 
+            <property name="jakarta.persistence.jdbc.password" value="birt"/>
+
+            <!-- Configuración de Hibernate -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/> <!-- Crea o actualiza las tablas automáticamente -->
+            <property name="hibernate.show_sql" value="true"/> <!-- Muestra las consultas SQL -->
+        </properties>
+    </persistence-unit>
+</persistence>
